@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurora Explorer — discover the northern lights of Finnish Lapland, explore Äkäslompolo, Rovaniemi and Levi, learn the science, and test your knowledge.">
+  <meta name="theme-color" content="#050912">
+  <title>Aurora Explorer — Discover the Northern Lights of Finland</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#home" data-i18n="ui.skip">Skip to content</a>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-i18n-aria="ui.brandAria" aria-label="Aurora Explorer — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2ce6d0"/><stop offset=".55" stop-color="#4ef0a5"/><stop offset="1" stop-color="#9b6bff"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 27C10 11 16 9 20 20C24 31 30 29 36 13" stroke="url(#brandGrad)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M6 33C13 21 18 19 22 27C26 35 31 32 35 22" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+            <circle cx="31" cy="8" r="2" fill="#eaf4ff"/>
+          </svg>
+        </span>
+        <span class="brand-text">Aurora <strong>Explorer</strong></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" data-i18n-aria="ui.navLabel" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="#home" data-nav="home" data-i18n="ui.navHome">Home</a>
+        <a class="nav-link" href="#map" data-nav="map" data-i18n="ui.navMap">Aurora Map</a>
+        <a class="nav-link" href="#science" data-nav="science" data-i18n="ui.navScience">Science</a>
+        <a class="nav-link" href="#gallery" data-nav="gallery" data-i18n="ui.navGallery">Gallery</a>
+        <a class="nav-link" href="#quiz" data-nav="quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
+      </nav>
+
+      <div class="lang-switch" role="group" data-i18n-aria="ui.langLabel" aria-label="Language">
+        <svg class="lang-globe" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M2.5 10h15M10 2.5c2.2 2 3.3 4.6 3.3 7.5S12.2 15.5 10 17.5C7.8 15.5 6.7 12.9 6.7 10S7.8 4.5 10 2.5Z" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="fi" aria-pressed="false" title="Suomi">FI</button>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n-aria="ui.navOpen" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main>
+    <!-- ============ 1. HOME ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-photo"></div>
+        <div class="hero-curtain"></div>
+        <div class="hero-aurora-glow"></div>
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">Finland · Lapland · 66°–70° N</span></p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Discover the <span class="gradient-text">Aurora</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Beneath the darkest skies of Europe, the northern lights paint the Arctic in emerald,
+          turquoise and violet. Explore the best viewing spots in Finnish Lapland and learn what
+          makes this spectacle happen.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#map">
+            <span data-i18n="hero.ctaMap">Explore the Map</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#science" data-i18n="hero.ctaScience">How Aurora Works</a>
+        </div>
+        <div class="hero-stats" data-i18n-aria="ui.heroFactsAria" aria-label="Aurora facts">
+          <div class="hero-stat"><strong>~200</strong><span data-i18n="hero.stat1">clear nights / year</span></div>
+          <div class="hero-stat"><strong>Kp 2&ndash;4</strong><span data-i18n="hero.stat2">typical activity</span></div>
+          <div class="hero-stat"><strong data-i18n="hero.stat3Value">Sep – Mar</strong><span data-i18n="hero.stat3">aurora season</span></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#map" data-i18n-aria="ui.scrollAria" aria-label="Scroll to Aurora Map">
+        <span class="scroll-cue-line"></span>
+        <span data-i18n="hero.scroll">Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- ============ 2. AURORA MAP ============ -->
+    <section class="section" id="map" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="map.eyebrow">01 · Find your sky</p>
+          <h2 id="map-title" data-i18n-html="map.title">Aurora <span class="gradient-text">Map</span></h2>
+          <p class="section-lead" data-i18n="map.lead">
+            Finnish Lapland sits directly beneath the auroral oval. Select a destination to compare
+            viewing conditions, then adjust geomagnetic activity to see how far south the lights reach.
+          </p>
+        </div>
+
+        <div class="map-layout reveal">
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-toolbar-title">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <div><strong data-i18n="map.mapTitle">Lapland, Finland</strong><small data-i18n="map.mapSubtitle">Stylized regional map · drag to pan</small></div>
+              </div>
+              <div class="zoom-controls" role="group" data-i18n-aria="map.zoomGroup" aria-label="Map zoom controls">
+                <button type="button" class="icon-btn" id="map-zoom-out" data-i18n-aria="map.zoomOut" aria-label="Zoom out">&minus;</button>
+                <button type="button" class="icon-btn" id="map-zoom-in" data-i18n-aria="map.zoomIn" aria-label="Zoom in">+</button>
+                <button type="button" class="icon-btn icon-btn-text" id="map-zoom-reset" data-i18n-aria="map.reset" data-i18n="ui.resetShort" aria-label="Reset map view">Reset</button>
+              </div>
+            </div>
+
+            <div class="map-stage">
+              <svg id="aurora-map-svg" viewBox="0 0 800 600" role="img" data-i18n-aria="map.mapAria" aria-label="Interactive stylized map of Finnish Lapland with Äkäslompolo, Levi and Rovaniemi" tabindex="0">
+                <defs>
+                  <linearGradient id="mapBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#08152b"/><stop offset="1" stop-color="#050a16"/>
+                  </linearGradient>
+                  <linearGradient id="landGrad" x1="120" y1="40" x2="700" y2="580" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#162d4a"/><stop offset="1" stop-color="#0e1e36"/>
+                  </linearGradient>
+                  <linearGradient id="ovalGrad" x1="0" y1="120" x2="800" y2="380" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2ce6d0" stop-opacity="0"/><stop offset=".28" stop-color="#2ce6d0" stop-opacity=".75"/>
+                    <stop offset=".6" stop-color="#4ef0a5" stop-opacity=".85"/><stop offset=".85" stop-color="#9b6bff" stop-opacity=".6"/>
+                    <stop offset="1" stop-color="#9b6bff" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="ovalBlur" x="-30%" y="-60%" width="160%" height="220%">
+                    <feGaussianBlur stdDeviation="26"/>
+                  </filter>
+                  <filter id="pinGlow" x="-100%" y="-100%" width="300%" height="300%">
+                    <feGaussianBlur stdDeviation="6"/>
+                  </filter>
+                  <pattern id="mapGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <path d="M60 0H0V60" fill="none" stroke="rgba(120,190,255,.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <rect width="800" height="600" fill="url(#mapBg)"/>
+                <rect width="800" height="600" fill="url(#mapGrid)"/>
+
+                <!-- Aurora oval glow (opacity driven by Kp slider) -->
+                <path id="aurora-oval" d="M-40 185 C 140 75, 360 115, 540 195 C 660 250, 760 265, 850 235 L 850 330 C 720 365, 610 335, 490 275 C 310 185, 140 190, -40 290 Z"
+                      fill="url(#ovalGrad)" filter="url(#ovalBlur)" opacity=".55"/>
+
+                <!-- Stylized Lapland landmass -->
+                <path d="M205 -20 L480 -20 L528 40 L590 70 L650 115 L720 145 L760 215 L735 280 L690 330 L660 395 L620 450 L545 495 L490 560 L430 620 L120 620 L150 545 L128 470 L155 395 L120 320 L145 240 L128 165 L165 95 Z"
+                      fill="url(#landGrad)" stroke="rgba(120,215,255,.28)" stroke-width="2"/>
+                <!-- Nordic border (west) & Russian border (east) -->
+                <path d="M205 -20 L165 95 L128 165 L145 240 L120 320 L155 395 L128 470 L150 545 L120 620"
+                      fill="none" stroke="rgba(160,220,255,.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <path d="M480 -20 L528 40 L590 70 L650 115 L720 145 L760 215 L735 280 L690 330 L660 395 L620 450 L545 495 L490 560 L430 620"
+                      fill="none" stroke="rgba(160,220,255,.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+                <!-- Rivers & lakes -->
+                <path d="M300 20 C 320 90, 355 130, 360 200 C 365 270, 400 340, 445 405 C 470 445, 468 500, 440 620"
+                      fill="none" stroke="rgba(80,190,235,.45)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M190 60 C 250 120, 265 190, 305 250 C 340 300, 375 350, 445 405"
+                      fill="none" stroke="rgba(80,190,235,.3)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M495 120 C 560 165, 615 210, 650 285 C 675 340, 700 390, 740 440"
+                      fill="none" stroke="rgba(80,190,235,.25)" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="278" cy="330" rx="28" ry="11" fill="rgba(64,180,225,.22)" stroke="rgba(90,200,240,.3)"/>
+                <ellipse cx="525" cy="365" rx="34" ry="13" fill="rgba(64,180,225,.18)" stroke="rgba(90,200,240,.25)"/>
+                <ellipse cx="215" cy="470" rx="22" ry="9" fill="rgba(64,180,225,.16)"/>
+
+                <!-- Fells contour hints -->
+                <g fill="none" stroke="rgba(155,107,255,.2)" stroke-width="1.2">
+                  <path d="M240 210 C 270 190, 310 198, 330 225"/><path d="M250 232 C 275 215, 305 220, 322 242"/>
+                  <path d="M340 200 C 370 180, 415 188, 435 215"/><path d="M350 222 C 378 206, 410 210, 426 232"/>
+                  <path d="M190 280 C 215 265, 240 272, 255 292"/>
+                </g>
+
+                <!-- Labels -->
+                <g class="map-region-labels" fill="rgba(175,210,240,.42)" font-size="11" letter-spacing="3" font-weight="600">
+                  <text x="55" y="340" transform="rotate(-90 55 340)" data-i18n="map.regionSweden">SWEDEN</text>
+                  <text x="730" y="95" data-i18n="map.regionRussia">RUSSIA</text>
+                  <text x="185" y="560" transform="rotate(-32 185 560)" data-i18n="map.regionGulf">GULF OF BOTHNIA</text>
+                  <text x="560" y="155" fill="rgba(78,240,165,.5)" data-i18n="map.regionOval">AURORAL OVAL</text>
+                  <text x="470" y="375" fill="rgba(190,220,245,.32)" font-size="13" letter-spacing="6" data-i18n="map.regionFinland">FINLAND</text>
+                </g>
+                <g fill="rgba(120,175,220,.32)" font-size="10" letter-spacing="2">
+                  <text x="380" y="38">69&deg; N</text>
+                  <text x="395" y="580">66&deg; N</text>
+                  <text x="655" y="530">28&deg; E</text>
+                  <text x="165" y="530">22&deg; E</text>
+                </g>
+
+                <!-- Interactive location pins (populated/controlled by map.js) -->
+                <g class="map-pin is-selected" data-location="akaslompolo" tabindex="0" role="button" data-i18n-aria="map.pinAria" aria-label="Äkäslompolo — select viewing spot" aria-pressed="true" transform="translate(315, 312)">
+                  <circle class="pin-pulse" r="24"/>
+                  <circle class="pin-halo" r="15"/>
+                  <circle class="pin-core" r="7"/>
+                  <circle class="pin-center" r="2.6"/>
+                  <g class="pin-label" transform="translate(-24, -26)">
+                    <rect x="-96" y="-16" width="120" height="27" rx="8"/>
+                    <text x="-36" y="2" text-anchor="middle">Äkäslompolo</text>
+                  </g>
+                </g>
+
+                <g class="map-pin" data-location="levi" tabindex="0" role="button" data-i18n-aria="map.pinAria" aria-label="Levi — select viewing spot" aria-pressed="false" transform="translate(392, 238)">
+                  <circle class="pin-pulse" r="24"/>
+                  <circle class="pin-halo" r="15"/>
+                  <circle class="pin-core" r="7"/>
+                  <circle class="pin-center" r="2.6"/>
+                  <g class="pin-label" transform="translate(20, -24)">
+                    <rect x="0" y="-16" width="72" height="27" rx="8"/>
+                    <text x="36" y="2" text-anchor="middle">Levi</text>
+                  </g>
+                </g>
+
+                <g class="map-pin" data-location="rovaniemi" tabindex="0" role="button" data-i18n-aria="map.pinAria" aria-label="Rovaniemi — select viewing spot" aria-pressed="false" transform="translate(450, 445)">
+                  <circle class="pin-pulse" r="24"/>
+                  <circle class="pin-halo" r="15"/>
+                  <circle class="pin-core" r="7"/>
+                  <circle class="pin-center" r="2.6"/>
+                  <g class="pin-label" transform="translate(22, 0)">
+                    <rect x="0" y="-16" width="96" height="27" rx="8"/>
+                    <text x="48" y="2" text-anchor="middle">Rovaniemi</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-kp">
+              <div class="kp-head">
+                <label for="kp-slider"><span data-i18n="map.kpLabel">Geomagnetic activity</span> <span class="kp-badge" id="kp-value">Kp 3</span></label>
+                <span class="kp-status" id="kp-status" aria-live="polite">Active</span>
+              </div>
+              <input type="range" id="kp-slider" min="0" max="9" step="1" value="3" aria-describedby="kp-hint">
+              <div class="kp-scale" aria-hidden="true"><span data-i18n="map.kpScale0">0 Quiet</span><span data-i18n="map.kpScale3">3 Active</span><span data-i18n="map.kpScale5">5 Storm</span><span data-i18n="map.kpScale9">9 Extreme</span></div>
+              <p class="kp-hint" id="kp-hint" data-i18n="map.kpHint">Higher Kp pushes the auroral oval farther south and makes the lights brighter.</p>
+            </div>
+
+            <div class="map-quickpicks" role="group" data-i18n-aria="map.quickpickLabel" aria-label="Choose a Lapland destination">
+              <button type="button" class="quickpick is-active" data-location="akaslompolo" aria-pressed="true">Äkäslompolo</button>
+              <button type="button" class="quickpick" data-location="levi" aria-pressed="false">Levi</button>
+              <button type="button" class="quickpick" data-location="rovaniemi" aria-pressed="false">Rovaniemi</button>
+            </div>
+          </div>
+
+          <aside class="location-card" id="location-card" aria-live="polite">
+            <div class="location-image-wrap">
+              <img id="location-image" src="assets/images/lapland-cabin.jpg" alt="Aurora borealis above a traditional grillkota cabin in western Finnish Lapland">
+              <span class="location-badge" id="location-badge">Aurora Oval</span>
+            </div>
+            <div class="location-body">
+              <div class="location-title-row">
+                <div>
+                  <p class="location-eyebrow" id="location-region">Western Lapland &middot; Ylläs area</p>
+                  <h3 id="location-name">Äkäslompolo</h3>
+                </div>
+                <span class="location-coords" id="location-coords">67.62&deg; N, 24.55&deg; E</span>
+              </div>
+              <p class="location-desc" id="location-desc"></p>
+              <div class="location-facts" id="location-facts"></div>
+              <div class="location-tip">
+                <span class="tip-icon" aria-hidden="true">&#10022;</span>
+                <div><strong data-i18n="map.tipLabel">Local tip</strong><p id="location-tip"></p></div>
+              </div>
+              <div class="visibility-row">
+                <span><span data-i18n="map.visibilityAt">Visibility at</span> <strong id="visibility-kp">Kp 3</strong></span>
+                <span class="visibility-pill" id="visibility-pill">Excellent</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. SCIENCE ============ -->
+    <section class="section section-alt" id="science" aria-labelledby="science-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="science.eyebrow">02 · The physics of light</p>
+          <h2 id="science-title" data-i18n-html="science.title">The <span class="gradient-text">Science</span> Behind the Glow</h2>
+          <p class="section-lead" data-i18n="science.lead">
+            Auroras happen when charged particles from the Sun collide with gases high in Earth's
+            atmosphere. Step through the process below to see how solar energy becomes light.
+          </p>
+        </div>
+
+        <div class="science-layout reveal">
+          <div class="science-steps" role="tablist" data-i18n-aria="ui.scienceStepsAria" aria-label="Aurora formation steps">
+            <button type="button" class="science-step is-active" role="tab" aria-selected="true" data-step="0">
+              <span class="step-num">01</span>
+              <span class="step-text"><strong data-i18n="science.step0Title">Solar wind</strong><small data-i18n="science.step0Sub">The Sun releases charged particles</small></span>
+            </button>
+            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="1">
+              <span class="step-num">02</span>
+              <span class="step-text"><strong data-i18n="science.step1Title">Magnetic shield</strong><small data-i18n="science.step1Sub">Earth's field guides them poleward</small></span>
+            </button>
+            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="2">
+              <span class="step-num">03</span>
+              <span class="step-text"><strong data-i18n="science.step2Title">Atmospheric collision</strong><small data-i18n="science.step2Sub">Particles excite oxygen and nitrogen</small></span>
+            </button>
+            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="3">
+              <span class="step-num">04</span>
+              <span class="step-text"><strong data-i18n="science.step3Title">Photons &amp; curtains</strong><small data-i18n="science.step3Sub">Excited gases release coloured light</small></span>
+            </button>
+          </div>
+
+          <div class="science-visual">
+            <svg id="science-diagram" viewBox="0 0 640 360" role="img" data-i18n-aria="science.diagramLabel" aria-label="Diagram of solar wind interacting with Earth's magnetosphere to create auroras">
+              <defs>
+                <radialGradient id="sunGlow"><stop stop-color="#ffd166" stop-opacity=".7"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+                <radialGradient id="earthGrad" cx="35%" cy="30%"><stop stop-color="#3da5e0"/><stop offset=".65" stop-color="#16466f"/><stop offset="1" stop-color="#071b30"/></radialGradient>
+                <linearGradient id="auroraArc" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2ce6d0"/><stop offset=".5" stop-color="#4ef0a5"/><stop offset="1" stop-color="#9b6bff"/></linearGradient>
+                <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
+              </defs>
+              <rect width="640" height="360" rx="18" fill="#081222"/>
+              <!-- Stars -->
+              <g fill="#cfe9ff" opacity=".55">
+                <circle cx="120" cy="40" r="1.2"/><circle cx="220" cy="300" r="1"/><circle cx="390" cy="35" r="1.3"/>
+                <circle cx="520" cy="70" r="1"/><circle cx="590" cy="280" r="1.2"/><circle cx="300" cy="60" r="1"/>
+                <circle cx="160" cy="250" r="1"/><circle cx="470" cy="320" r="1.1"/>
+              </g>
+              <!-- Sun (left) -->
+              <g class="sci-part" data-part="0">
+                <circle cx="46" cy="180" r="82" fill="url(#sunGlow)"/>
+                <circle cx="46" cy="180" r="34" fill="#ffc857"/>
+                <circle cx="46" cy="180" r="28" fill="#ffe08a"/>
+              </g>
+              <!-- Solar wind streams -->
+              <g class="sci-part" data-part="0" stroke="#ffd166" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8">
+                <path class="wind-line" d="M92 115 C 180 115, 240 100, 350 90"/>
+                <path class="wind-line" d="M95 150 C 185 150, 230 140, 320 132"/>
+                <path class="wind-line" d="M95 180 C 180 180, 215 178, 290 176"/>
+                <path class="wind-line" d="M95 215 C 185 215, 230 225, 320 232"/>
+                <path class="wind-line" d="M92 250 C 180 250, 240 265, 350 275"/>
+              </g>
+              <g class="sci-part" data-part="0" fill="#ffd166">
+                <circle class="particle" cx="140" cy="115" r="3"/><circle class="particle" cx="210" cy="180" r="3"/>
+                <circle class="particle" cx="170" cy="250" r="3"/><circle class="particle" cx="265" cy="140" r="2.6"/>
+              </g>
+              <!-- Magnetosphere field lines -->
+              <g class="sci-part" data-part="1" fill="none" stroke="#4bc9ff" stroke-width="1.6" opacity=".65">
+                <path d="M420 180 C 330 60, 250 90, 235 180 C 250 270, 330 300, 420 180"/>
+                <path d="M420 180 C 360 25, 270 45, 210 180 C 270 315, 360 335, 420 180"/>
+                <path d="M420 180 C 390 -10, 290 -10, 185 180 C 290 370, 390 370, 420 180"/>
+                <path d="M420 180 C 500 90, 570 110, 595 180 C 570 250, 500 270, 420 180"/>
+              </g>
+              <!-- Earth -->
+              <g class="sci-part" data-part="1">
+                <circle cx="420" cy="180" r="52" fill="url(#earthGrad)" stroke="rgba(120,215,255,.45)" stroke-width="1.5"/>
+                <path d="M395 150 C 405 145, 415 152, 420 162 C 428 165, 438 160, 445 168" stroke="rgba(110,235,175,.5)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M392 200 C 405 194, 418 204, 432 198 C 440 204, 448 208, 452 212" stroke="rgba(110,235,175,.4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M420 128 V232" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/>
+              </g>
+              <!-- Aurora ovals at poles -->
+              <g class="sci-part" data-part="2">
+                <path d="M395 134 Q 420 118 445 134" fill="none" stroke="url(#auroraArc)" stroke-width="8" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M395 226 Q 420 242 445 226" fill="none" stroke="url(#auroraArc)" stroke-width="8" stroke-linecap="round" filter="url(#softGlow)"/>
+              </g>
+              <!-- Emission photons -->
+              <g class="sci-part" data-part="3" fill="none" stroke="#4ef0a5" stroke-width="2" stroke-linecap="round">
+                <path d="M402 122 l-7 -14"/><path d="M420 118 l0 -18"/><path d="M438 122 l7 -14"/>
+                <path d="M402 238 l-7 14"/><path d="M420 242 l0 18"/><path d="M438 238 l7 14"/>
+              </g>
+            </svg>
+            <div class="science-explain" id="science-explain" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="colors-block reveal">
+          <h3 class="subhead" data-i18n-html="science.colorsHead">Why so many <span class="gradient-text">colours</span>?</h3>
+          <p class="subhead-lead" data-i18n="science.colorsLead">The colour depends on which gas is hit and how high in the atmosphere the collision happens.</p>
+          <div class="color-grid" id="color-grid"></div>
+        </div>
+
+        <div class="kp-explainer reveal">
+          <div class="kp-explainer-icon" aria-hidden="true">&#9678;</div>
+          <div>
+            <h3 data-i18n="science.kpTitle">Why Lapland is special</h3>
+            <p data-i18n-html="science.kpHtml">
+              The <strong>Kp index</strong> (0&ndash;9) measures geomagnetic activity. Finnish Lapland lies
+              under the <strong>auroral oval</strong>, a ring around the magnetic pole where auroras occur
+              frequently &mdash; so even modest Kp 2&ndash;3 can produce a spectacular display on a clear, dark night.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. GALLERY ============ -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="gallery.eyebrow">03 · Moments from the Arctic</p>
+          <h2 id="gallery-title" data-i18n-html="gallery.title">Aurora <span class="gradient-text">Gallery</span></h2>
+          <p class="section-lead" data-i18n="gallery.lead">
+            A collection of northern lights scenes across Finnish Lapland. Click any image to enlarge
+            it and browse the full-screen viewer.
+          </p>
+        </div>
+
+        <div class="gallery-filters reveal" id="gallery-filters" role="group" data-i18n-aria="ui.galleryFiltersAria" aria-label="Filter gallery images">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-i18n="gallery.filterAll">All scenes</button>
+          <button type="button" class="filter-chip" data-filter="fells" aria-pressed="false" data-i18n="gallery.filterFells">Fells &amp; Lakes</button>
+          <button type="button" class="filter-chip" data-filter="villages" aria-pressed="false" data-i18n="gallery.filterVillages">Villages</button>
+          <button type="button" class="filter-chip" data-filter="closeups" aria-pressed="false" data-i18n="gallery.filterCloseups">Light Shows</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. AURORA QUIZ ============ -->
+    <section class="section section-alt" id="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="quiz.eyebrow">04 · Test your Arctic knowledge</p>
+          <h2 id="quiz-title" data-i18n-html="quiz.title">Aurora <span class="gradient-text">Quiz</span></h2>
+          <p class="section-lead" data-i18n="quiz.lead">Twelve questions about the northern lights, Finnish Lapland and the science behind the sky.</p>
+        </div>
+
+        <div class="quiz-shell reveal" id="quiz-shell">
+          <!-- Intro screen -->
+          <div class="quiz-intro" id="quiz-intro">
+            <div class="quiz-intro-visual" aria-hidden="true">
+              <div class="quiz-orbit"><span>&#10022;</span><span>&#10022;</span><span>&#10022;</span></div>
+              <div class="quiz-big-number">12</div>
+            </div>
+            <p class="quiz-intro-kicker" data-i18n="quiz.kicker">Ready to chase the lights?</p>
+            <h3 data-i18n="quiz.introTitle">How much do you know about the Aurora?</h3>
+            <p data-i18n="quiz.introText">Answer 12 multiple-choice questions, get instant explanations, and find out your Aurora rank.</p>
+            <ul class="quiz-meta">
+              <li data-i18n="quiz.meta1">12 questions</li><li data-i18n="quiz.meta2">Instant feedback</li><li data-i18n="quiz.meta3">Score &amp; rank</li>
+            </ul>
+            <button type="button" class="btn btn-primary" id="quiz-start"><span data-i18n="quiz.start">Start the Quiz</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <!-- Question screen -->
+          <div class="quiz-active" id="quiz-active" hidden>
+            <div class="quiz-topbar">
+              <span class="quiz-counter" id="quiz-counter">Question 1 / 12</span>
+              <span class="quiz-score" id="quiz-score">Score: 0</span>
+            </div>
+            <div class="quiz-progress" role="progressbar" data-i18n-aria="quiz.progressLabel" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="quiz-progress-wrap">
+              <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+            </div>
+            <h3 class="quiz-question" id="quiz-question" tabindex="-1"></h3>
+            <div class="quiz-options" id="quiz-options" role="group" data-i18n-aria="ui.quizOptionsAria" aria-label="Answer options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite" hidden>
+              <strong id="quiz-feedback-title"></strong>
+              <p id="quiz-feedback-text"></p>
+            </div>
+            <div class="quiz-footer">
+              <span class="quiz-hint" id="quiz-hint">Choose one answer to continue</span>
+              <button type="button" class="btn btn-primary" id="quiz-next" hidden>Next question</button>
+            </div>
+          </div>
+
+          <!-- Results screen -->
+          <div class="quiz-results" id="quiz-results" hidden>
+            <div class="result-badge" id="result-badge">Aurora Explorer</div>
+            <div class="result-score"><span id="result-score">0</span><small id="result-out-of">/ 12 correct</small></div>
+            <p class="result-percent" id="result-percent"></p>
+            <p class="result-message" id="result-message"></p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="quiz-restart" data-i18n="quiz.restart">Try Again</button>
+              <a class="btn btn-ghost" href="#map" data-i18n="quiz.exploreMap">Explore the Map</a>
+            </div>
+            <div class="result-review">
+              <h4 data-i18n="quiz.reviewTitle">Answer review</h4>
+              <ol id="result-review-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Aurora <strong>Explorer</strong></span>
+        <p data-i18n="ui.footerTagline">Your guide to the northern lights of Finnish Lapland.</p>
+      </div>
+      <nav class="footer-nav" data-i18n-aria="ui.footerNavAria" aria-label="Footer navigation">
+        <a href="#home" data-i18n="ui.navHome">Home</a><a href="#map" data-i18n="ui.navMap">Aurora Map</a><a href="#science" data-i18n="ui.navScience">Science</a>
+        <a href="#gallery" data-i18n="ui.navGallery">Gallery</a><a href="#quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
+      </nav>
+      <button type="button" class="back-to-top" id="back-to-top" data-i18n-aria="ui.backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="ui.footerRights">&copy; 2026 Aurora Explorer · Lapland, Finland</span>
+      <span data-i18n="ui.footerSeason">Best aurora season: September – March</span>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="gallery.label" aria-label="Image viewer" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-inner">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightbox-counter">1 / 7</span>
+        <div class="lightbox-tools" role="group" data-i18n-aria="gallery.zoomGroup" aria-label="Zoom controls">
+          <button type="button" class="icon-btn" id="lightbox-zoom-out" data-i18n-aria="gallery.zoomOut" aria-label="Zoom out">&minus;</button>
+          <span class="zoom-level" id="lightbox-zoom-level">100%</span>
+          <button type="button" class="icon-btn" id="lightbox-zoom-in" data-i18n-aria="gallery.zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="icon-btn icon-btn-text" id="lightbox-zoom-reset" data-i18n-aria="gallery.zoomReset" data-i18n="ui.resetShort" aria-label="Reset zoom">Reset</button>
+          <button type="button" class="icon-btn icon-btn-close" id="lightbox-close" data-i18n-aria="gallery.close" aria-label="Close viewer">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" data-i18n-aria="gallery.prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lightbox-image-frame" id="lightbox-image-frame">
+          <img id="lightbox-image" alt="">
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" data-i18n-aria="gallery.next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-caption">
+        <strong id="lightbox-title"></strong><span id="lightbox-desc"></span>
+        <span class="lightbox-error" id="lightbox-error" role="alert" hidden></span>
+      </div>
+      <div class="lightbox-thumbs" id="lightbox-thumbs" data-i18n-aria="gallery.thumbs" aria-label="Image thumbnails"></div>
+    </div>
+  </div>
+</body>
+</html>
