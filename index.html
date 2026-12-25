@@ -6,6 +6,29 @@
   <meta name="description" content="Aurora Explorer — discover the northern lights of Finnish Lapland, explore Äkäslompolo, Rovaniemi and Levi, learn the science, and test your knowledge.">
   <meta name="theme-color" content="#050912">
   <title>Aurora Explorer — Discover the Northern Lights of Finland</title>
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <!-- Social sharing (updated dynamically for DE / EN / FI) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aurora Explorer">
+  <meta property="og:title" content="Aurora Explorer — Discover the Northern Lights of Finland" data-i18n-meta="meta.ogTitle">
+  <meta property="og:description" content="Explore the best northern lights viewing spots in Finnish Lapland, compare Kp conditions on an interactive map, learn the science and take the aurora quiz." data-i18n-meta="meta.ogDescription">
+  <meta property="og:image" content="assets/images/hero-aurora.jpg">
+  <meta property="og:locale" content="en_US" data-i18n-meta="meta.ogLocale">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aurora Explorer — Discover the Northern Lights of Finland" data-i18n-meta="meta.ogTitle">
+  <meta name="twitter:description" content="Explore the best northern lights viewing spots in Finnish Lapland, compare Kp conditions on an interactive map, learn the science and take the aurora quiz." data-i18n-meta="meta.ogDescription">
+  <meta name="twitter:image" content="assets/images/hero-aurora.jpg">
+
+  <!-- Performance hints -->
+  <link rel="preload" as="image" href="assets/images/hero-aurora.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
+
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/data.js" defer></script>
   <script src="js/i18n.js" defer></script>
@@ -252,7 +275,7 @@
 
           <aside class="location-card" id="location-card" aria-live="polite">
             <div class="location-image-wrap">
-              <img id="location-image" src="assets/images/lapland-cabin.jpg" alt="Aurora borealis above a traditional grillkota cabin in western Finnish Lapland">
+              <img id="location-image" src="assets/images/lapland-cabin.jpg" alt="Illustrative photo: northern lights above a traditional grillkota cabin in Pello, western Finnish Lapland" loading="lazy" decoding="async">
               <span class="location-badge" id="location-badge">Aurora Oval</span>
             </div>
             <div class="location-body">
@@ -293,19 +316,19 @@
 
         <div class="science-layout reveal">
           <div class="science-steps" role="tablist" data-i18n-aria="ui.scienceStepsAria" aria-label="Aurora formation steps">
-            <button type="button" class="science-step is-active" role="tab" aria-selected="true" data-step="0">
+            <button type="button" class="science-step is-active" id="science-step-0" role="tab" aria-selected="true" aria-controls="science-explain" tabindex="0" data-step="0">
               <span class="step-num">01</span>
               <span class="step-text"><strong data-i18n="science.step0Title">Solar wind</strong><small data-i18n="science.step0Sub">The Sun releases charged particles</small></span>
             </button>
-            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="1">
+            <button type="button" class="science-step" id="science-step-1" role="tab" aria-selected="false" aria-controls="science-explain" tabindex="-1" data-step="1">
               <span class="step-num">02</span>
               <span class="step-text"><strong data-i18n="science.step1Title">Magnetic shield</strong><small data-i18n="science.step1Sub">Earth's field guides them poleward</small></span>
             </button>
-            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="2">
+            <button type="button" class="science-step" id="science-step-2" role="tab" aria-selected="false" aria-controls="science-explain" tabindex="-1" data-step="2">
               <span class="step-num">03</span>
               <span class="step-text"><strong data-i18n="science.step2Title">Atmospheric collision</strong><small data-i18n="science.step2Sub">Particles excite oxygen and nitrogen</small></span>
             </button>
-            <button type="button" class="science-step" role="tab" aria-selected="false" data-step="3">
+            <button type="button" class="science-step" id="science-step-3" role="tab" aria-selected="false" aria-controls="science-explain" tabindex="-1" data-step="3">
               <span class="step-num">04</span>
               <span class="step-text"><strong data-i18n="science.step3Title">Photons &amp; curtains</strong><small data-i18n="science.step3Sub">Excited gases release coloured light</small></span>
             </button>
@@ -369,7 +392,7 @@
                 <path d="M402 238 l-7 14"/><path d="M420 242 l0 18"/><path d="M438 238 l7 14"/>
               </g>
             </svg>
-            <div class="science-explain" id="science-explain" role="tabpanel" aria-live="polite"></div>
+            <div class="science-explain" id="science-explain" role="tabpanel" aria-labelledby="science-step-0" aria-live="polite"></div>
           </div>
         </div>
 

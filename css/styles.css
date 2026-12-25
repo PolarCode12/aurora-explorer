@@ -219,6 +219,10 @@ button { cursor: pointer; }
 .hero-photo {
   position: absolute; inset: -20px;
   background: url("../assets/images/hero-aurora.jpg") center 42% / cover no-repeat;
+  background: image-set(
+    url("../assets/images/hero-aurora.webp") type("image/webp"),
+    url("../assets/images/hero-aurora.jpg") type("image/jpeg")
+  ) center 42% / cover no-repeat;
   animation: heroDrift 36s ease-in-out infinite alternate;
 }
 /* Soft, slow-moving aurora curtains layered over the photograph */

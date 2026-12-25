@@ -6,7 +6,8 @@
 
   const i18n = window.AURORA_I18N;
   const t = i18n.t;
-  const locations = window.AURORA_DATA.locations;
+  const data = window.AURORA_DATA;
+  const locations = data.locations;
   const svg = document.getElementById("aurora-map-svg");
   const oval = document.getElementById("aurora-oval");
   const kpSlider = document.getElementById("kp-slider");
@@ -52,6 +53,7 @@
     const kp = Number(kpSlider.value);
     const status = kpLevel(kp);
     kpValue.textContent = "Kp " + kp;
+    kpSlider.setAttribute("aria-valuetext", "Kp " + kp + " – " + t(status.key));
     kpStatus.textContent = t(status.key);
     kpStatus.dataset.level = status.level;
     oval.setAttribute("opacity", String(Math.min(1, 0.18 + kp * 0.09).toFixed(2)));
@@ -87,7 +89,7 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    el.image.src = loc.image;
+    el.image.src = data.asset(loc.image);
     el.image.alt = copy.alt;
     el.badge.textContent = t(key === "rovaniemi" ? "map.badgeArctic" : "map.badgeOval");
     el.region.textContent = copy.region;

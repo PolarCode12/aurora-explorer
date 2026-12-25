@@ -14,7 +14,10 @@ window.AURORA_I18N = (function () {
     en: {
       meta: {
         title: "Aurora Explorer — Discover the Northern Lights of Finland",
-        description: "Aurora Explorer — discover the northern lights of Finnish Lapland, explore Äkäslompolo, Rovaniemi and Levi, learn the science, and test your knowledge."
+        description: "Aurora Explorer — discover the northern lights of Finnish Lapland, explore Äkäslompolo, Rovaniemi and Levi, learn the science, and test your knowledge.",
+        ogTitle: "Aurora Explorer — Discover the Northern Lights of Finland",
+        ogDescription: "Explore the best northern lights viewing spots in Finnish Lapland, compare Kp conditions on an interactive map, learn the science and take the aurora quiz.",
+        ogLocale: "en_US"
       },
       ui: {
         skip: "Skip to content",
@@ -109,7 +112,7 @@ window.AURORA_I18N = (function () {
         akaslompolo: {
           name: "Äkäslompolo",
           region: "Western Lapland · Ylläs area",
-          alt: "Aurora borealis above a traditional grillkota cabin in western Finnish Lapland",
+          alt: "Illustrative photo: northern lights above a traditional grillkota cabin in Pello, western Finnish Lapland",
           description: "A peaceful lakeside village nestled beside Lake Ylläsjärvi and the Ylläs fell. With very little artificial light and an open northern horizon, it is one of Finland's most reliable aurora bases.",
           tip: "Step onto the frozen lake away from the village lights between 21:00 and 01:00 — the dark fell horizon makes even a modest Kp 2 display stand out."
         },
@@ -123,7 +126,7 @@ window.AURORA_I18N = (function () {
         rovaniemi: {
           name: "Rovaniemi",
           region: "Arctic Circle · Lapland capital",
-          alt: "Aurora borealis glowing above snowy fells and forest in Lapland, Finland",
+          alt: "Illustrative photo: aurora borealis glowing above snowy fells and forest in Ruka, Finnish Lapland",
           description: "The capital of Finnish Lapland, sitting right on the Arctic Circle where the Kemijoki and Ounasjoki rivers meet. Easy to reach, with the aurora oval just to the north.",
           tip: "Drive 20–30 minutes north or east of town to escape city glow. From Kp 4 upwards, the lights can appear directly over Rovaniemi."
         }
@@ -358,7 +361,10 @@ window.AURORA_I18N = (function () {
     de: {
       meta: {
         title: "Aurora Explorer – Die Nordlichter Finnlands entdecken",
-        description: "Aurora Explorer: Entdecke die Nordlichter in Finnisch-Lappland, erkunde Äkäslompolo, Rovaniemi und Levi, verstehe die Wissenschaft und teste dein Wissen."
+        description: "Aurora Explorer: Entdecke die Nordlichter in Finnisch-Lappland, erkunde Äkäslompolo, Rovaniemi und Levi, verstehe die Wissenschaft und teste dein Wissen.",
+        ogTitle: "Aurora Explorer – Die Nordlichter Finnlands entdecken",
+        ogDescription: "Entdecke die besten Nordlichter-Orte in Finnisch-Lappland, vergleiche Kp-Bedingungen auf einer interaktiven Karte, erfahre die Wissenschaft und starte das Quiz.",
+        ogLocale: "de_DE"
       },
       ui: {
         skip: "Zum Inhalt springen",
@@ -453,7 +459,7 @@ window.AURORA_I18N = (function () {
         akaslompolo: {
           name: "Äkäslompolo",
           region: "Westlappland · Ylläs-Gebiet",
-          alt: "Nordlichter über einer traditionellen Grillkota-Hütte im westlichen Finnisch-Lappland",
+          alt: "Beispielbild: Nordlichter über einer traditionellen Grillkota-Hütte in Pello, westliches Finnisch-Lappland",
           description: "Ein ruhiges Dorf am Ufer des Ylläsjärvi, umgeben vom Ylläs-Fell. Mit kaum künstlichem Licht und freiem Blick nach Norden gehört es zu den zuverlässigsten Nordlichter-Stützpunkten Finnlands.",
           tip: "Geh zwischen 21 und 1 Uhr auf das zugefrorene Seeufer, weg vom Dorflicht – der dunkle Fellhorizont lässt schon Kp 2 deutlich zur Geltung kommen."
         },
@@ -467,7 +473,7 @@ window.AURORA_I18N = (function () {
         rovaniemi: {
           name: "Rovaniemi",
           region: "Polarkreis · Hauptstadt Lapplands",
-          alt: "Nordlichter über verschneiten Fellen und Wäldern in Lappland, Finnland",
+          alt: "Beispielbild: Nordlichter über verschneiten Fellen und Wäldern in Ruka, Finnisch-Lappland",
           description: "Die Hauptstadt Finnisch-Lapplands direkt auf dem Polarkreis, wo Kemijoki und Ounasjoki zusammenfließen. Gut erreichbar, mit dem Aurora-Oval direkt im Norden.",
           tip: "Fahre 20–30 Minuten nördlich oder östlich aus der Stadt hinaus, um das Stadtlicht hinter dir zu lassen. Ab Kp 4 können die Lichter direkt über Rovaniemi erscheinen."
         }
@@ -641,7 +647,7 @@ window.AURORA_I18N = (function () {
           o1: "September bis März",
           o2: "Nur im Juli",
           o3: "Gleichmäßig das ganze Jahr",
-          e: "Dunkle Nächte und häufig klare Skys machen September bis März zur besten Zeit; im Sommer ist es im Norden zu hell."
+          e: "Dunkle Nächte und häufig klarer Himmel machen September bis März zur besten Zeit; im Sommer ist es im Norden zu hell."
         },
         q7: {
           q: "Warum ist Finnisch-Lappland ein so gutes Nordlichter-Reiseziel?",
@@ -702,7 +708,10 @@ window.AURORA_I18N = (function () {
     fi: {
       meta: {
         title: "Aurora Explorer – Löydä Suomen revontulet",
-        description: "Aurora Explorer: Tutki revontulia Suomen Lapissa, vertaa Äkäslompoloa, Rovaniemeä ja Leviä, opi revontulien syntyä ja testaa tietosi."
+        description: "Aurora Explorer: Tutki revontulia Suomen Lapissa, vertaa Äkäslompoloa, Rovaniemeä ja Leviä, opi revontulien syntyä ja testaa tietosi.",
+        ogTitle: "Aurora Explorer – Löydä Suomen revontulet",
+        ogDescription: "Tutki Suomen Lapin parhaita revontulipaikkoja, vertaa Kp-olosuhteita vuorovaikutteisella kartalla, opi revontulien tiedettä ja tee tietovisaus.",
+        ogLocale: "fi_FI"
       },
       ui: {
         skip: "Siirry sisältöön",
@@ -797,7 +806,7 @@ window.AURORA_I18N = (function () {
         akaslompolo: {
           name: "Äkäslompolo",
           region: "Länsi-Lappi · Ylläksen alue",
-          alt: "Revontulet perinteisen grillkodan yllä Länsi-Lapissa",
+          alt: "Esimerkkikuva: revontulet perinteisen grillkodan yllä Pellossa, Länsi-Lapissa",
           description: "Rauhallinen järvikylä Ylläsjärven ja Ylläs-tunturin vieressä. Vähäinen valosaaste ja avoin pohjoinen taivas tekevät siitä yhden Suomen luotettavimmista revontulipaikoista.",
           tip: "Käy iltakävelyllä jäätyneen järven rannalla kello 21–01, kauempana kylän valoista – pimeä tunturinhorisontti korostaa jo Kp 2:n valoja."
         },
@@ -811,7 +820,7 @@ window.AURORA_I18N = (function () {
         rovaniemi: {
           name: "Rovaniemi",
           region: "Napapiiri · Lapin pääkaupunki",
-          alt: "Revontulet lumisten tuntureiden ja metsän yllä Lapissa, Suomessa",
+          alt: "Esimerkkikuva: revontulet lumisten tuntureiden ja metsän yllä Rukassa, Suomen Lapissa",
           description: "Suomen Lapin pääkaupunki suoraan napapiirillä, Kemijoen ja Ounasjoen yhtymäkohdassa. Helposti saavutettava, ja revontulivyöhyke ulottuu aivan sen pohjoispuolelle.",
           tip: "Aja 20–30 minuuttia kaupungista pohjoiseen tai itään valosaasteen taakse. Kp 4:n yläpuolella valot voivat näkyä suoraan Rovaniemen yllä."
         }
@@ -822,7 +831,7 @@ window.AURORA_I18N = (function () {
         lead: "Revontulet syntyvät, kun Auringosta tulevat varatut hiukkaset törmäävät Maan yläilmakehän kaasuihin. Seuraa vaiheita ja näe, miten aurinkoenergia muuttuu valoksi.",
         diagramLabel: "Kaavio: Aurinkotuuli vuorovaikuttaa Maan magnetosfäärin kanssa ja synnyttää revontulia",
         step0Title: "Aurinkotuuli",
-        step0Html: "<p>Aurinko virtaa jatkuvasti avaruuteen elektroneja ja protoneja nopeudella 300–800 km/s. Kun aurinkopurkkaus tai koronamassapurkaus lähettää nopeamman ja tiheämmän aallon Maata kohti, se voi laukaista magneettisen myrskyn.</p>",
+        step0Html: "<p>Aurinko virtaa jatkuvasti avaruuteen elektroneja ja protoneja nopeudella 300–800 km/s. Kun aurinkopurkaus tai koronamassapurkaus lähettää nopeamman ja tiheämmän aallon Maata kohti, se voi laukaista magneettisen myrskyn.</p>",
         step1Title: "Magneettinen kilpi",
         step1Html: "<p>Maan magneettikenttä ohjaa suurimman osan plasmasta ja muodostaa pitkän magnetosfäärin. Magneettinen uudelleenkytkeytyminen kentän perässä kiihdyttää hiukkasia kenttäviivoja pitkin napoille.</p>",
         step2Title: "Törmäys ilmakehässä",
@@ -848,7 +857,7 @@ window.AURORA_I18N = (function () {
         violetAltitude: "80 – 120 km",
         violetText: "Verhojen alareunassa oleva typpi maalaa herkkiä violetteja ja sinisiä reunoja.",
         kpTitle: "Miksi Lappi on erityinen",
-        kpHtml: "<strong>Kp-indeksi</strong> (0–9) mittaa maamagneettista aktiivisuutta. Suomen Lappi sijaitsee <strong>revontulivyöhykkeen</strong> alla, magneettisen navon ympärillä olevassa renkaassa, jossa revontulia esiintyy usein – jo Kp 2–3 riittää kirkkaaseen näkymään selkeänä, pimeänä yönä."
+        kpHtml: "<strong>Kp-indeksi</strong> (0–9) mittaa maamagneettista aktiivisuutta. Suomen Lappi sijaitsee <strong>revontulivyöhykkeen</strong> alla, magneettisen navan ympärillä olevassa renkaassa, jossa revontulia esiintyy usein – jo Kp 2–3 riittää kirkkaaseen näkymään selkeänä, pimeänä yönä."
       },
       gallery: {
         eyebrow: "03 · Hetkiä arktisesta luonnosta",
@@ -1017,7 +1026,7 @@ window.AURORA_I18N = (function () {
           o1: "Pilvinen taivas ja valosaaste",
           o2: "Yli −20 °C:n pakkaset",
           o3: "Tyyni tuuli",
-          e: "Tarvitset selkeän näkymän ja pimeyden: pilvet peittävät valon ja keinovalot huuhtovat heikot näytöt pois."
+          e: "Tarvitset selkeän näkymän ja pimeyden: pilvet peittävät valon ja keinovalot huuhtovat heikot valoilmiöt pois."
         },
         q11: {
           q: "Mikä Lapin kylä sijaitsee Ylläsjärven rannalla?",

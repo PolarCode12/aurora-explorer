@@ -6,7 +6,8 @@
 
   const i18n = window.AURORA_I18N;
   const t = i18n.t;
-  const items = window.AURORA_DATA.gallery;
+  const data = window.AURORA_DATA;
+  const items = data.gallery;
   const grid = document.getElementById("gallery-grid");
   const filterBar = document.getElementById("gallery-filters");
   const lightbox = document.getElementById("lightbox");
@@ -47,9 +48,10 @@
       btn.setAttribute("aria-label", t("gallery.enlarge", { title: text.title }));
 
       const img = document.createElement("img");
-      img.src = item.src;
+      img.src = data.asset(item.src);
       img.alt = text.alt;
       img.loading = "lazy";
+      img.decoding = "async";
 
       const zoomIcon = document.createElement("span");
       zoomIcon.className = "gallery-zoom";
@@ -109,8 +111,10 @@
       btn.className = pos === currentPos ? "is-active" : "";
       btn.setAttribute("aria-label", t("ui.showImage", { title: copy(items[itemIndex]).title }));
       const img = document.createElement("img");
-      img.src = items[itemIndex].src;
+      img.src = data.asset(items[itemIndex].src);
       img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
       btn.appendChild(img);
       btn.addEventListener("click", () => showAt(pos));
       lbThumbs.appendChild(btn);
@@ -123,7 +127,7 @@
     const text = copy(item);
     lbError.textContent = t("errors.imageLoad");
     lbError.hidden = true;
-    lbImage.src = item.src;
+    lbImage.src = data.asset(item.src);
     lbImage.alt = text.alt;
     lbTitle.textContent = text.title;
     lbDesc.textContent = text.desc;
@@ -215,6 +219,19 @@
     else if (e.key === "+" || e.key === "=") { setZoom(zoom + 0.5); }
     else if (e.key === "-" || e.key === "_") { setZoom(zoom - 0.5); }
     else if (e.key === "0") { resetZoom(); }
+    else if (e.key === "Tab") {
+      const focusables = Array.from(lightbox.querySelectorAll("button:not([disabled])"));
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !lightbox.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   i18n.onChange(() => {

@@ -106,7 +106,9 @@
       const active = i === index;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
+      btn.setAttribute("tabindex", active ? "0" : "-1");
     });
+    explainBox.setAttribute("aria-labelledby", "science-step-" + index);
     explainBox.innerHTML = "<h4>" + t("science.step" + index + "Title") + "</h4>" + t("science.step" + index + "Html");
     diagramParts.forEach((part) => {
       const p = Number(part.dataset.part);
@@ -116,6 +118,19 @@
   }
 
   stepButtons.forEach((btn) => btn.addEventListener("click", () => showStep(Number(btn.dataset.step))));
+  const stepList = document.querySelector(".science-steps");
+  stepList.addEventListener("keydown", (e) => {
+    let next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (activeStep + 1) % stepButtons.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (activeStep - 1 + stepButtons.length) % stepButtons.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = stepButtons.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      showStep(next);
+      stepButtons[next].focus();
+    }
+  });
   i18n.onChange(() => showStep(activeStep));
   showStep(0);
 

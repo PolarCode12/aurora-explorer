@@ -4,6 +4,17 @@
    asset paths, coordinates, categories and answer keys.
    ========================================================= */
 window.AURORA_DATA = {
+  /* Serve WebP where supported; original JPEGs remain as universal fallback. */
+  webp: (function () {
+    try {
+      return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0;
+    } catch (e) { return false; }
+  })(),
+
+  asset: function (path) {
+    return this.webp ? path.replace(/\.jpg$/i, ".webp") : path;
+  },
+
   locations: {
     akaslompolo: {
       coords: "67.62° N, 24.55° E",
