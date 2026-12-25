@@ -21,7 +21,7 @@
   const navToggle = document.getElementById("nav-toggle");
   const navBackdrop = document.getElementById("nav-backdrop");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = ["home", "map", "science", "gallery", "quiz"]
+  const sections = ["home", "map", "science", "gallery", "quiz", "game"]
     .map((id) => document.getElementById(id));
 
   function closeMenu() {
@@ -51,7 +51,7 @@
     }
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 820 && nav.classList.contains("is-open")) closeMenu();
+    if (window.innerWidth > 1079 && nav.classList.contains("is-open")) closeMenu();
   });
   i18n.onChange(() => {
     navToggle.setAttribute("aria-label", t(nav.classList.contains("is-open") ? "ui.navClose" : "ui.navOpen"));
@@ -69,7 +69,7 @@
         if (section && section.offsetTop <= pos) activeId = section.id;
       });
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
-        activeId = "quiz";
+        activeId = "game";
       }
       navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === activeId));
       scrollTicking = false;

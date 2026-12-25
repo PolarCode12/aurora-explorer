@@ -30,12 +30,15 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/game.css">
   <script src="js/data.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/map.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script src="js/quiz.js" defer></script>
+  <script src="js/game-levels.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#home" data-i18n="ui.skip">Skip to content</a>
@@ -65,6 +68,7 @@
         <a class="nav-link" href="#science" data-nav="science" data-i18n="ui.navScience">Science</a>
         <a class="nav-link" href="#gallery" data-nav="gallery" data-i18n="ui.navGallery">Gallery</a>
         <a class="nav-link" href="#quiz" data-nav="quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
+        <a class="nav-link" href="#game" data-nav="game" data-i18n="ui.navGame">Aurora Catcher</a>
       </nav>
 
       <div class="lang-switch" role="group" data-i18n-aria="ui.langLabel" aria-label="Language">
@@ -505,6 +509,196 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ 6. AURORA CATCHER (GAME) ============ -->
+    <section class="section" id="game" aria-labelledby="game-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="game.eyebrow">05 · Lapland arcade</p>
+          <h2 id="game-title" data-i18n-html="game.title">Aurora <span class="gradient-text">Catcher</span></h2>
+          <p class="section-lead" data-i18n="game.lead">
+            Help a little Lapland reindeer collect glowing northern-light energy across six winter levels.
+            Leap over ice spikes, ride moving snow platforms and chase the aurora to the finish gate.
+          </p>
+        </div>
+
+        <div class="game-shell reveal">
+          <div class="game-viewport">
+            <canvas id="game-canvas" tabindex="0" role="application" data-i18n-aria="game.canvasAria" aria-label="Aurora Catcher game canvas"></canvas>
+
+            <!-- In-game HUD -->
+            <div class="game-hud" id="game-hud" hidden>
+              <div class="hud-cluster">
+                <span class="hud-pill"><span data-i18n="game.hudLevel">Level</span> <strong id="game-hud-level">First Lights</strong></span>
+                <span class="hud-pill is-score"><span data-i18n="game.hudScore">Score</span> <strong id="game-hud-score">0</strong></span>
+                <span class="hud-pill is-orbs">&#10022; <strong id="game-hud-orbs">0</strong></span>
+                <span class="hud-pill"><span class="hud-lives" id="game-hud-lives" aria-hidden="true"></span></span>
+              </div>
+              <button type="button" class="hud-pause" id="game-pause-btn" data-i18n-aria="game.pauseBtn" aria-label="Pause game">&#10074;&#10074;</button>
+            </div>
+            <div class="hud-progress" id="game-progress" hidden><div class="hud-progress-bar" id="game-progress-bar"></div></div>
+            <div class="game-banner" id="game-banner" hidden>
+              <small id="game-banner-kicker"></small>
+              <h3 id="game-banner-title"></h3>
+            </div>
+
+            <!-- Start menu -->
+            <div class="game-overlay" id="game-menu">
+              <div class="game-panel">
+                <svg class="game-menu-deer" viewBox="0 0 140 150" fill="none" role="img" data-i18n-aria="game.deerAria" aria-label="Cartoon Lapland reindeer with antlers and a red Nordic scarf">
+                  <defs>
+                    <linearGradient id="deerFur" x1="30" y1="30" x2="100" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#bd7c4d"/><stop offset="1" stop-color="#8b502d"/>
+                    </linearGradient>
+                    <linearGradient id="deerScarf" x1="40" y1="80" x2="100" y2="115" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f2485e"/><stop offset="1" stop-color="#d1223b"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- antlers -->
+                  <path d="M62 46 C58 32 50 26 40 20 M55 33 L40 33 M50 27 L36 24 M78 46 C82 32 90 26 100 20 M85 33 L100 33 M90 27 L104 24" stroke="#d9ad7a" stroke-width="5" stroke-linecap="round"/>
+                  <!-- legs -->
+                  <path d="M48 108 L44 134 M62 110 L60 136 M88 110 L90 136 M100 108 L104 134" stroke="#7d4526" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M40 135 h10 M55 137 h10 M85 137 h10 M99 135 h10" stroke="#2f1d15" stroke-width="7" stroke-linecap="round"/>
+                  <!-- tail -->
+                  <circle cx="36" cy="86" r="8" fill="#f3e2c8" stroke="#2b160d" stroke-width="2.5"/>
+                  <!-- body -->
+                  <ellipse cx="70" cy="92" rx="38" ry="27" fill="url(#deerFur)" stroke="#2b160d" stroke-width="3"/>
+                  <ellipse cx="72" cy="101" rx="26" ry="14" fill="#f3e2c8"/>
+                  <!-- ears -->
+                  <ellipse cx="57" cy="54" rx="9" ry="5" transform="rotate(-24 57 54)" fill="#7d4526" stroke="#2b160d" stroke-width="2.5"/>
+                  <ellipse cx="89" cy="54" rx="9" ry="5" transform="rotate(24 89 54)" fill="#7d4526" stroke="#2b160d" stroke-width="2.5"/>
+                  <!-- head -->
+                  <ellipse cx="73" cy="62" rx="22" ry="20" fill="#bd7c4d" stroke="#2b160d" stroke-width="3"/>
+                  <ellipse cx="73" cy="72" rx="15" ry="10" fill="#f3e2c8" stroke="#2b160d" stroke-width="2"/>
+                  <ellipse cx="73" cy="68" rx="4.5" ry="3.5" fill="#3a241c"/>
+                  <!-- eyes -->
+                  <circle cx="64" cy="59" r="5.6" fill="#fff"/><circle cx="65" cy="59" r="3.1" fill="#20130d"/><circle cx="66" cy="57.6" r="1.3" fill="#fff"/>
+                  <circle cx="83" cy="59" r="5.6" fill="#fff"/><circle cx="84" cy="59" r="3.1" fill="#20130d"/><circle cx="85" cy="57.6" r="1.3" fill="#fff"/>
+                  <circle cx="57" cy="67" r="3.8" fill="rgba(255,140,140,.35)"/>
+                  <circle cx="90" cy="67" r="3.8" fill="rgba(255,140,140,.35)"/>
+                  <!-- red scarf with snowflakes -->
+                  <path d="M48 82 C60 90 86 90 98 82 L96 96 C84 103 60 103 48 96 Z" fill="url(#deerScarf)" stroke="#8c1b2c" stroke-width="2.5"/>
+                  <path d="M48 88 C34 88 27 98 22 108 L32 112 C38 102 44 98 50 98 Z" fill="url(#deerScarf)" stroke="#8c1b2c" stroke-width="2.5"/>
+                  <g stroke="#fff2f4" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M60 92 v6 M57 95 h6 M78 92 v6 M75 95 h6 M32 101 v6 M29 104 h6"/>
+                  </g>
+                </svg>
+                <div class="game-logo">
+                  <svg class="game-logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <defs><linearGradient id="catcherGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#2ce6d0"/><stop offset=".55" stop-color="#4ef0a5"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs>
+                    <path d="M4 27C10 11 16 9 20 20C24 31 30 29 36 13" stroke="url(#catcherGrad)" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M6 33C13 21 18 19 22 27C26 35 31 32 35 22" stroke="url(#catcherGrad)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                    <circle cx="31" cy="8" r="2" fill="#eaf4ff"/>
+                  </svg>
+                  <span class="gradient-text" data-i18n="game.logo">Aurora Catcher</span>
+                </div>
+                <p class="game-tagline" data-i18n="game.tagline">Six arctic levels · One brave reindeer · Endless northern lights</p>
+
+                <div class="game-stat-row">
+                  <div class="game-stat"><span data-i18n="game.highscore">Highscore</span><strong id="game-highscore">0</strong></div>
+                  <div class="game-stat"><span data-i18n="game.progress">Unlocked</span><strong id="game-progress-stat">1 / 6</strong></div>
+                </div>
+
+                <div class="game-menu-actions">
+                  <button type="button" class="game-btn game-btn-primary" id="game-play-btn" data-i18n="game.play">Play</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-levels-btn" data-i18n="game.levelSelect">Select level</button>
+                </div>
+
+                <div class="game-controls">
+                  <span><kbd class="game-key" data-i18n="game.keyMove">&#8592; &#8594; / A D</kbd> <span data-i18n="game.controlsMove">Move</span></span>
+                  <span><kbd class="game-key" data-i18n="game.keyJump">Space / W</kbd> <span data-i18n="game.controlsJump">Jump</span></span>
+                  <span><kbd class="game-key">ESC</kbd> <span data-i18n="game.controlsPause">Pause</span></span>
+                </div>
+
+                <div class="game-toggles">
+                  <button type="button" class="game-toggle" id="game-sfx-toggle" aria-pressed="true"><span class="game-toggle-dot"></span><span data-i18n="game.sound">Sound effects</span></button>
+                  <button type="button" class="game-toggle" id="game-music-toggle" aria-pressed="false"><span class="game-toggle-dot"></span><span data-i18n="game.music">Music</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Level select -->
+            <div class="game-overlay" id="game-levels" hidden>
+              <div class="game-panel">
+                <h3 data-i18n="game.levelsTitle">Choose a level</h3>
+                <div class="game-levels-grid" id="game-levels-grid"></div>
+                <button type="button" class="game-btn game-btn-ghost game-btn-sm" id="game-levels-back" data-i18n="game.back">Back</button>
+              </div>
+            </div>
+
+            <!-- Pause -->
+            <div class="game-overlay" id="game-pause" hidden>
+              <div class="game-panel is-narrow">
+                <h3 data-i18n="game.pauseTitle">Paused</h3>
+                <p data-i18n="game.pauseText">Take a breath under the northern lights. Your progress is saved.</p>
+                <div class="game-menu-actions">
+                  <button type="button" class="game-btn game-btn-primary" id="game-resume-btn" data-i18n="game.resume">Resume</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-pause-restart" data-i18n="game.restart">Restart</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-pause-menu" data-i18n="game.quitToMenu">Main menu</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Level results -->
+            <div class="game-overlay" id="game-results" hidden>
+              <div class="game-panel is-narrow">
+                <div class="game-result-badge" data-i18n="game.resultsTitle">Level complete</div>
+                <h3 id="game-results-level"></h3>
+                <div class="game-stat-row">
+                  <div class="game-stat"><span data-i18n="game.resultsScore">Points</span><strong id="game-results-score">0</strong></div>
+                  <div class="game-stat"><span data-i18n="game.resultsOrbs">Energy orbs</span><strong id="game-results-orbs">0</strong></div>
+                  <div class="game-stat"><span data-i18n="game.resultsBest">Personal best</span><strong id="game-results-best">0</strong></div>
+                </div>
+                <p class="game-new-record" id="game-new-record" hidden data-i18n="game.resultsNewRecord">New personal record!</p>
+                <div class="game-menu-actions">
+                  <button type="button" class="game-btn game-btn-primary" id="game-next-btn" data-i18n="game.nextLevel">Next level</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-results-replay" data-i18n="game.restart">Replay</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-results-menu" data-i18n="game.quitToMenu">Main menu</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game over -->
+            <div class="game-overlay" id="game-gameover" hidden>
+              <div class="game-panel is-narrow">
+                <h3 data-i18n="game.gameoverTitle">Game over</h3>
+                <p data-i18n="game.gameoverText">The aurora will wait for you. Try this level again and reach the finish gate!</p>
+                <div class="game-menu-actions">
+                  <button type="button" class="game-btn game-btn-primary" id="game-retry-btn" data-i18n="game.tryAgain">Try again</button>
+                  <button type="button" class="game-btn game-btn-ghost" id="game-gameover-menu" data-i18n="game.quitToMenu">Main menu</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final ending -->
+            <div class="game-overlay" id="game-ending" hidden>
+              <div class="game-panel is-narrow">
+                <div class="game-result-badge" data-i18n="game.endingBadge">Aurora Master</div>
+                <h3 data-i18n="game.endingTitle">You caught the northern lights!</h3>
+                <p data-i18n="game.endingText">All six Lapland levels conquered. The sky belongs to you, brave reindeer.</p>
+                <div class="game-stat-row">
+                  <div class="game-stat"><span data-i18n="game.resultsScore">Points</span><strong id="game-ending-score">0</strong></div>
+                  <div class="game-stat"><span data-i18n="game.highscore">Highscore</span><strong id="game-ending-best">0</strong></div>
+                </div>
+                <div class="game-menu-actions">
+                  <button type="button" class="game-btn game-btn-primary" id="game-ending-menu" data-i18n="game.quitToMenu">Main menu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Touch controls -->
+          <div class="game-touch" id="game-touch">
+            <div class="game-touch-group">
+              <button type="button" class="game-touch-btn" id="touch-left" data-i18n-aria="game.touchLeft" aria-label="Move left">&#9664;</button>
+              <button type="button" class="game-touch-btn" id="touch-right" data-i18n-aria="game.touchRight" aria-label="Move right">&#9654;</button>
+            </div>
+            <button type="button" class="game-touch-btn game-touch-jump" id="touch-jump" data-i18n="game.touchJumpLabel" data-i18n-aria="game.touchJump" aria-label="Jump">JUMP</button>
+          </div>
+          <div class="game-hint-bar" id="game-hint-bar"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -517,6 +711,7 @@
       <nav class="footer-nav" data-i18n-aria="ui.footerNavAria" aria-label="Footer navigation">
         <a href="#home" data-i18n="ui.navHome">Home</a><a href="#map" data-i18n="ui.navMap">Aurora Map</a><a href="#science" data-i18n="ui.navScience">Science</a>
         <a href="#gallery" data-i18n="ui.navGallery">Gallery</a><a href="#quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
+        <a href="#game" data-i18n="ui.navGame">Aurora Catcher</a>
       </nav>
       <button type="button" class="back-to-top" id="back-to-top" data-i18n-aria="ui.backToTop" aria-label="Back to top">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>

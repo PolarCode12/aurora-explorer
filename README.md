@@ -9,6 +9,7 @@ Eine statische, dreisprachige (DE / EN / FI) Web-App über die Nordlichter in Fi
 - **Science**: 4 interaktive Schritte zur Entstehung von Nordlichtern, Farben und Kp-Index
 - **Gallery**: 7 Fotos mit Kategoriefiltern und Vollbild-Betrachter (Zoom, Pan, Tastatursteuerung)
 - **Aurora Quiz**: 12 Multiple-Choice-Fragen mit sofortiger Erklärung, Punkten, Rang und Antwortübersicht
+- **Aurora Catcher**: spielbares 2D-Jump'n'Run mit Rentier, sechs winterlichen Leveln, Energiepunkten, Bonussternen, Checkpoints, Highscore, Touch- und Tastatursteuerung sowie optionalem Sound
 
 ## Struktur
 
@@ -20,6 +21,7 @@ assets/
   fonts/                Plus Jakarta Sans & Space Grotesk (WOFF2, Latin + Latin-Ext)
   images/               Fotos (JPG + WebP), Favicon (SVG), Apple-Touch-Icon (PNG)
 css/styles.css          Design, Layout, Responsive, Reduced Motion
+css/game.css            Spiel-UI, Overlays, Touch-Steuerung, Responsive
 js/
   data.js               Orte, Bilder, Quiz-Antworten, Bildnachweise, WebP-Erkennung
   i18n.js               Übersetzungen (DE/EN/FI) + Sprachumschaltung
@@ -27,6 +29,8 @@ js/
   map.js                Karte, Kp-Slider, Zoom & Pan
   gallery.js            Galerie, Filter, Lightbox
   quiz.js               Quiz-Logik und Auswertung
+  game-levels.js        Sechs Level-Definitionen (Terrain, Plattformen, Hindernisse, Orbs)
+  game.js               Aurora-Catcher-Engine: Canvas-Grafik, Physik, Audio, UI, Speicherung
 ```
 
 ## Lokal testen
