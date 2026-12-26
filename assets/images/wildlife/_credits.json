@@ -1,0 +1,82 @@
+[
+  {
+    "key": "reindeer",
+    "file": "assets/images/wildlife/reindeer.jpg",
+    "bytes": 126926,
+    "artist": "Are G Nilsen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg",
+    "page": "https://en.wikipedia.org/wiki/Reindeer"
+  },
+  {
+    "key": "arctic-fox",
+    "file": "assets/images/wildlife/arctic-fox.jpg",
+    "bytes": 48808,
+    "artist": "Jonatan Pie",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+    "page": "https://en.wikipedia.org/wiki/Arctic_fox"
+  },
+  {
+    "key": "mountain-hare",
+    "file": "assets/images/wildlife/mountain-hare.jpg",
+    "bytes": 98587,
+    "artist": "Евгений Егорейченков",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:Lepus_timidus_-_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%95%D0%B3%D0%BE%D1%80%D0%B5%D0%B9%D1%87%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2_-_96446302.jpeg",
+    "page": "https://en.wikipedia.org/wiki/Mountain_hare"
+  },
+  {
+    "key": "moose",
+    "file": "assets/images/wildlife/moose.jpg",
+    "bytes": 153298,
+    "artist": "Paxson Woelber",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg",
+    "page": "https://en.wikipedia.org/wiki/Moose"
+  },
+  {
+    "key": "lynx",
+    "file": "assets/images/wildlife/lynx.jpg",
+    "bytes": 118166,
+    "artist": "Aconcagua",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg",
+    "page": "https://en.wikipedia.org/wiki/Eurasian_lynx"
+  },
+  {
+    "key": "brown-bear",
+    "file": "assets/images/wildlife/brown-bear.jpg",
+    "bytes": 108275,
+    "artist": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg",
+    "page": "https://en.wikipedia.org/wiki/Brown_bear"
+  },
+  {
+    "key": "wolverine",
+    "file": "assets/images/wildlife/wolverine.jpg",
+    "bytes": 131563,
+    "artist": "Johan Fredriksson (Esquilo)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:J%C3%A4rv1.jpg",
+    "page": "https://en.wikipedia.org/wiki/Wolverine"
+  },
+  {
+    "key": "snowy-owl",
+    "file": "assets/images/wildlife/snowy-owl.jpg",
+    "bytes": 104472,
+    "artist": "Chuck Homler / FocusOnWildlife.Me",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "commons": "https://commons.wikimedia.org/wiki/File:SnowyOwlAmericanBlackDuck.jpg",
+    "page": "https://en.wikipedia.org/wiki/Snowy_owl"
+  }
+]

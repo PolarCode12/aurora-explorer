@@ -21,8 +21,11 @@
   const navToggle = document.getElementById("nav-toggle");
   const navBackdrop = document.getElementById("nav-backdrop");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = ["home", "map", "science", "gallery", "quiz", "game"]
+  const sections = ["home", "map", "science", "gallery", "quiz", "game",
+    "forecast", "explorer", "simulator", "wildlife", "achievements"]
     .map((id) => document.getElementById(id));
+  const navMore = document.getElementById("nav-more");
+  const newSectionIds = ["forecast", "explorer", "simulator", "wildlife", "achievements"];
 
   function closeMenu() {
     nav.classList.remove("is-open");
@@ -69,9 +72,10 @@
         if (section && section.offsetTop <= pos) activeId = section.id;
       });
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
-        activeId = "game";
+        activeId = "achievements";
       }
       navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === activeId));
+      if (navMore) navMore.classList.toggle("is-active", newSectionIds.includes(activeId));
       scrollTicking = false;
     });
   }

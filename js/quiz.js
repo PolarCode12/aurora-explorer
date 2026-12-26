@@ -146,6 +146,9 @@
       list.appendChild(li);
     });
     document.getElementById("quiz-restart").focus();
+    document.dispatchEvent(new CustomEvent("aurora:progress", {
+      detail: { type: "quiz-complete", score, total: questions.length }
+    }));
   }
 
   function startQuiz() {

@@ -1343,10 +1343,28 @@ window.AURORA_I18N = (function () {
     };
   }
 
+  /* Merge additional translation groups into existing languages (extensions). */
+  function addTranslations(groups) {
+    Object.keys(groups).forEach((lang) => {
+      if (!translations[lang]) return;
+      const incoming = groups[lang] || {};
+      Object.keys(incoming).forEach((section) => {
+        const target = translations[lang][section];
+        const value = incoming[section];
+        if (target && value && typeof target === "object" && typeof value === "object" &&
+            !Array.isArray(target) && !Array.isArray(value)) {
+          translations[lang][section] = Object.assign(target, value);
+        } else {
+          translations[lang][section] = value;
+        }
+      });
+    });
+  }
+
   function init() {
     current = detectLang();
     applyStatic();
   }
 
-  return { supported, fallback, t, getLang: () => current, setLang, detectLang, onChange, init };
+  return { supported, fallback, t, getLang: () => current, setLang, detectLang, onChange, addTranslations, init };
 })();

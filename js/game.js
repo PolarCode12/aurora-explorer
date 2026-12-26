@@ -968,6 +968,15 @@
       showOverlay(el.resultsOverlay);
     }
     refreshMenuStats();
+    document.dispatchEvent(new CustomEvent("aurora:progress", {
+      detail: {
+        type: "level-complete",
+        level: id,
+        levelsCompleted: Math.min(LEVELS.length, Math.max(save.unlocked - 1, Object.keys(save.levelBest).length)),
+        score: run.score,
+        final: id === LEVELS.length
+      }
+    }));
   }
 
   function triggerGameOver() {

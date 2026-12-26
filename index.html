@@ -31,14 +31,22 @@
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/extensions.css">
   <script src="js/data.js" defer></script>
   <script src="js/i18n.js" defer></script>
+  <script src="js/extensions-i18n.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/map.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/game-levels.js" defer></script>
   <script src="js/game.js" defer></script>
+  <script src="js/achievements.js" defer></script>
+  <script src="js/extensions.js" defer></script>
+  <script src="js/forecast.js" defer></script>
+  <script src="js/explorer.js" defer></script>
+  <script src="js/simulator.js" defer></script>
+  <script src="js/wildlife.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#home" data-i18n="ui.skip">Skip to content</a>
@@ -69,6 +77,16 @@
         <a class="nav-link" href="#gallery" data-nav="gallery" data-i18n="ui.navGallery">Gallery</a>
         <a class="nav-link" href="#quiz" data-nav="quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
         <a class="nav-link" href="#game" data-nav="game" data-i18n="ui.navGame">Aurora Catcher</a>
+        <div class="nav-more" id="nav-more">
+          <button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-menu" data-i18n="ui.navDiscover">Discover</button>
+          <div class="nav-more-menu" id="nav-more-menu" hidden>
+            <a class="nav-link" href="#forecast" data-nav="forecast"><span class="nav-more-icon" aria-hidden="true">✦</span><span data-i18n="ui.navForecast">Live Forecast</span></a>
+            <a class="nav-link" href="#explorer" data-nav="explorer"><span class="nav-more-icon" aria-hidden="true">◉</span><span data-i18n="ui.navExplorer">Arctic Explorer Map</span></a>
+            <a class="nav-link" href="#simulator" data-nav="simulator"><span class="nav-more-icon" aria-hidden="true">≋</span><span data-i18n="ui.navSimulator">Aurora Simulator</span></a>
+            <a class="nav-link" href="#wildlife" data-nav="wildlife"><span class="nav-more-icon" aria-hidden="true">❖</span><span data-i18n="ui.navWildlife">Arctic Wildlife</span></a>
+            <a class="nav-link" href="#achievements" data-nav="achievements"><span class="nav-more-icon" aria-hidden="true">★</span><span data-i18n="ui.navAchievements">Achievements</span></a>
+          </div>
+        </div>
       </nav>
 
       <div class="lang-switch" role="group" data-i18n-aria="ui.langLabel" aria-label="Language">
@@ -699,6 +717,293 @@
         </div>
       </div>
     </section>
+    <!-- ============ 6. LIVE AURORA FORECAST ============ -->
+    <section class="section section-alt" id="forecast" aria-labelledby="forecast-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="forecast.eyebrow">06 · Live sky conditions</p>
+          <h2 id="forecast-title" data-i18n-html="forecast.title">Live <span class="gradient-text">Aurora Forecast</span></h2>
+          <p class="section-lead" data-i18n="forecast.lead"></p>
+        </div>
+
+        <div class="forecast-grid reveal">
+          <article class="forecast-card">
+            <div class="forecast-top">
+              <span class="forecast-live-dot" id="forecast-dot" aria-hidden="true"></span>
+              <span data-i18n="forecast.kpSection">Geomagnetic activity</span>
+              <span class="forecast-updated" id="forecast-updated" aria-live="polite"></span>
+            </div>
+            <div class="forecast-kp-row">
+              <div class="forecast-kp" id="forecast-kp" aria-live="polite">&mdash;<small>Kp</small></div>
+              <div>
+                <span class="forecast-level" id="forecast-level" data-level="quiet"></span>
+                <p class="forecast-advice" id="forecast-advice"></p>
+              </div>
+            </div>
+            <div class="forecast-meter" id="forecast-meter" role="meter" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-i18n-aria="forecast.ariaMeter" aria-label="Observation index meter">
+              <div class="forecast-meter-bar" id="forecast-meter-bar"></div>
+            </div>
+            <div class="forecast-scale" aria-hidden="true"><span>0</span><span>3</span><span>5</span><span>7</span><span>9</span></div>
+            <p class="forecast-source" id="forecast-location"></p>
+            <p class="forecast-error" id="forecast-error" role="alert" hidden></p>
+          </article>
+
+          <article class="forecast-card">
+            <div class="forecast-top">
+              <span data-i18n="forecast.skyStatus">Sky clarity</span>
+              <span class="forecast-updated" id="forecast-weather-time"></span>
+            </div>
+            <h3 data-i18n="forecast.location">Rovaniemi, Lapland</h3>
+            <div class="forecast-weather-grid">
+              <div class="weather-stat"><span data-i18n="forecast.cloud">Cloud cover</span><strong id="forecast-cloud">&mdash;</strong></div>
+              <div class="weather-stat"><span data-i18n="forecast.temperature">Temperature</span><strong id="forecast-temp">&mdash;</strong></div>
+              <div class="weather-stat"><span data-i18n="forecast.wind">Wind speed</span><strong id="forecast-wind">&mdash;</strong></div>
+              <div class="weather-stat" id="forecast-index-stat"><span data-i18n="forecast.observationIndex">Observation index</span><strong id="forecast-index">&mdash;</strong></div>
+            </div>
+            <p class="forecast-hourly-label" data-i18n="forecast.hourlyLabel"></p>
+            <div class="forecast-hourly" id="forecast-hourly" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <article class="forecast-chart-card reveal">
+          <div class="forecast-chart-head">
+            <h3 data-i18n="forecast.chartTitle">Kp index · last 24 hours</h3>
+            <button type="button" class="icon-btn icon-btn-text" id="forecast-refresh" data-i18n="forecast.refresh">Refresh</button>
+          </div>
+          <canvas id="forecast-chart" role="img" width="1000" height="260" data-i18n-aria="forecast.ariaChart" aria-label="Chart of the last 24 hours of planetary Kp index"></canvas>
+          <p class="forecast-source" data-i18n="forecast.chartCaption"></p>
+          <div class="forecast-explain">
+            <article><h4 data-i18n="forecast.explain1Title"></h4><p data-i18n="forecast.explain1Text"></p></article>
+            <article><h4 data-i18n="forecast.explain2Title"></h4><p data-i18n="forecast.explain2Text"></p></article>
+            <article><h4 data-i18n="forecast.explain3Title"></h4><p data-i18n="forecast.explain3Text"></p></article>
+          </div>
+          <p class="forecast-disclaimer" data-i18n="forecast.disclaimer"></p>
+          <p class="forecast-source">
+            <a href="https://www.swpc.noaa.gov/products/planetary-k-index" target="_blank" rel="noopener noreferrer" data-i18n="forecast.sourceKp"></a>
+            &middot;
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="forecast.sourceWeather"></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 7. ARCTIC EXPLORER MAP ============ -->
+    <section class="section" id="explorer" aria-labelledby="explorer-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="explorer.eyebrow">07 · Seven Lapland destinations</p>
+          <h2 id="explorer-title" data-i18n-html="explorer.title">Arctic <span class="gradient-text">Explorer Map</span></h2>
+          <p class="section-lead" data-i18n="explorer.lead"></p>
+        </div>
+
+        <div class="explorer-layout reveal">
+          <div class="explorer-map-card">
+            <div class="explorer-toolbar">
+              <div>
+                <strong data-i18n="explorer.mapTitle">Finland · Lapland</strong>
+                <small><span data-i18n="explorer.mapSubtitle"></span> · <span id="explorer-visited-count"></span></small>
+              </div>
+              <div class="zoom-controls" role="group" data-i18n-aria="map.zoomGroup" aria-label="Map zoom controls">
+                <button type="button" class="icon-btn" id="explorer-zoom-out" data-i18n-aria="explorer.zoomOut" aria-label="Zoom out">&minus;</button>
+                <button type="button" class="icon-btn" id="explorer-zoom-in" data-i18n-aria="explorer.zoomIn" aria-label="Zoom in">+</button>
+                <button type="button" class="icon-btn icon-btn-text" id="explorer-zoom-reset" data-i18n-aria="explorer.resetView" data-i18n="ui.resetShort">Reset</button>
+              </div>
+            </div>
+
+            <div class="explorer-stage">
+              <svg id="explorer-map-svg" viewBox="0 0 800 620" role="img" tabindex="0" data-i18n-aria="explorer.mapAria" aria-label="Interactive stylized map of Finland and Lapland with seven selectable destinations">
+                <defs>
+                  <linearGradient id="expBg" x1="0" y1="0" x2="800" y2="620" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#08162d"/><stop offset="1" stop-color="#040915"/>
+                  </linearGradient>
+                  <linearGradient id="expLand" x1="160" y1="40" x2="700" y2="600" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#193653"/><stop offset="1" stop-color="#0e203a"/>
+                  </linearGradient>
+                  <linearGradient id="expOval" x1="0" y1="80" x2="800" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2ce6d0" stop-opacity="0"/><stop offset=".3" stop-color="#2ce6d0" stop-opacity=".5"/>
+                    <stop offset=".65" stop-color="#4ef0a5" stop-opacity=".65"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="expBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+                  <pattern id="expGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M50 0H0V50" fill="none" stroke="rgba(120,190,255,.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <g id="explorer-world">
+                  <rect x="0" y="0" width="800" height="620" fill="url(#expBg)"/>
+                  <rect x="0" y="0" width="800" height="620" fill="url(#expGrid)"/>
+                  <path d="M-40 90 C 150 25, 390 75, 610 130 C 710 155, 790 180, 850 165 L 850 235 C 730 265, 580 220, 400 175 C 230 130, 90 145, -40 200 Z"
+                        fill="url(#expOval)" filter="url(#expBlur)" opacity=".65"/>
+                  <!-- Stylized outline of Finland -->
+                  <path d="M120 90 L135 50 L215 48 L300 58 L390 68 L490 88 L600 115 L690 155 L725 205 L730 285 L715 375 L720 455 L700 535 L650 600 L560 632 L465 645 L350 628 L275 595 L245 545 L255 480 L315 425 L380 370 L395 310 L375 255 L325 205 L255 165 L185 125 Z"
+                        fill="url(#expLand)" stroke="rgba(120,215,255,.3)" stroke-width="2"/>
+                  <!-- Borders -->
+                  <path d="M120 90 L135 50 L215 48 L300 58 L390 68 L490 88 L600 115 L690 155 L725 205 L730 285 L715 375 L720 455 L700 535"
+                        fill="none" stroke="rgba(160,220,255,.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                  <path d="M120 90 L185 125 L255 165 L325 205 L375 255 L395 310 L380 370 L315 425 L255 480 L245 545 L275 595 L350 628"
+                        fill="none" stroke="rgba(160,220,255,.2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                  <!-- Rivers & lakes -->
+                  <path d="M520 175 C 510 245, 495 315, 480 390 C 465 455, 470 535, 465 640"
+                        fill="none" stroke="rgba(80,190,235,.45)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M620 215 C 580 260, 550 320, 480 390"
+                        fill="none" stroke="rgba(80,190,235,.3)" stroke-width="1.8" stroke-linecap="round"/>
+                  <ellipse cx="575" cy="158" rx="46" ry="17" fill="rgba(64,180,225,.22)" stroke="rgba(90,200,240,.32)"/>
+                  <ellipse cx="155" cy="105" rx="22" ry="9" fill="rgba(64,180,225,.22)" stroke="rgba(90,200,240,.3)"/>
+                  <ellipse cx="445" cy="335" rx="26" ry="11" fill="rgba(64,180,225,.16)" stroke="rgba(90,200,240,.24)"/>
+                  <!-- Fell contour hints -->
+                  <g fill="none" stroke="rgba(155,107,255,.22)" stroke-width="1.2">
+                    <path d="M320 250 C 345 232, 380 238, 400 262"/><path d="M330 268 C 355 252, 385 256, 402 276"/>
+                    <path d="M555 190 C 580 172, 620 180, 640 205"/><path d="M110 120 C 130 100, 160 102, 178 122"/>
+                  </g>
+                  <!-- Region labels -->
+                  <g class="map-region-labels" fill="rgba(175,210,240,.42)" font-size="11" letter-spacing="3" font-weight="600">
+                    <text x="65" y="410" transform="rotate(-90 65 410)" data-i18n="map.regionSweden">SWEDEN</text>
+                    <text x="690" y="105" data-i18n="map.regionRussia">RUSSIA</text>
+                    <text x="155" y="590" transform="rotate(-28 155 590)" data-i18n="map.regionGulf">GULF OF BOTHNIA</text>
+                    <text x="470" y="535" fill="rgba(190,220,245,.32)" font-size="13" letter-spacing="6" data-i18n="map.regionFinland">FINLAND</text>
+                  </g>
+                  <g id="explorer-pins"></g>
+                </g>
+              </svg>
+            </div>
+            <div class="explorer-pins-list" id="explorer-pins-list" role="group" data-i18n-aria="explorer.destinationsAria" aria-label="Destinations"></div>
+          </div>
+
+          <article class="explorer-detail" id="explorer-detail" aria-live="polite">
+            <div class="explorer-detail-image">
+              <img id="explorer-image" alt="" loading="lazy" decoding="async">
+              <span class="explorer-badge" id="explorer-visited-badge" hidden></span>
+            </div>
+            <div class="explorer-detail-body">
+              <p class="explorer-region" id="explorer-region"></p>
+              <h3 id="explorer-name"></h3>
+              <p class="explorer-description" id="explorer-description"></p>
+              <div class="explorer-blocks">
+                <div><h4 data-i18n="explorer.facts"></h4><ul id="explorer-facts"></ul></div>
+                <div><h4 data-i18n="explorer.activities"></h4><ul id="explorer-activities"></ul></div>
+                <div class="explorer-aurora-box"><h4 data-i18n="explorer.aurora"></h4><p id="explorer-aurora"></p></div>
+              </div>
+              <p class="forecast-source" id="explorer-meta"></p>
+              <button type="button" class="btn btn-primary" id="explorer-visit-btn"></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. AURORA SIMULATOR ============ -->
+    <section class="section section-alt" id="simulator" aria-labelledby="simulator-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="sim.eyebrow">08 · Create your own sky</p>
+          <h2 id="simulator-title" data-i18n-html="sim.title">Aurora <span class="gradient-text">Simulator</span></h2>
+          <p class="section-lead" data-i18n="sim.lead"></p>
+        </div>
+
+        <div class="sim-shell reveal">
+          <div class="sim-viewport" id="sim-viewport">
+            <canvas id="sim-canvas" role="img" data-i18n-aria="sim.canvasAria" aria-label="Animated canvas simulation of northern lights over a starry sky"></canvas>
+            <div class="sim-toolbar" role="group">
+              <button type="button" class="sim-btn" id="sim-fullscreen" data-i18n="sim.fullscreen">Fullscreen</button>
+              <button type="button" class="sim-btn" id="sim-random" data-i18n="sim.random">Randomize</button>
+              <button type="button" class="sim-btn" id="sim-reset" data-i18n="sim.reset">Reset</button>
+            </div>
+          </div>
+          <div class="sim-controls">
+            <div class="sim-sliders">
+              <div class="sim-control">
+                <label for="sim-intensity"><span data-i18n="sim.intensity"></span><output id="sim-intensity-out"></output></label>
+                <input type="range" id="sim-intensity" min="0" max="100" value="65">
+              </div>
+              <div class="sim-control">
+                <label for="sim-speed"><span data-i18n="sim.speed"></span><output id="sim-speed-out"></output></label>
+                <input type="range" id="sim-speed" min="0" max="100" value="45">
+              </div>
+              <div class="sim-control">
+                <label for="sim-curtains"><span data-i18n="sim.curtains"></span><output id="sim-curtains-out"></output></label>
+                <input type="range" id="sim-curtains" min="1" max="8" value="4">
+              </div>
+              <div class="sim-control">
+                <label for="sim-stars"><span data-i18n="sim.stars"></span><output id="sim-stars-out"></output></label>
+                <input type="range" id="sim-stars" min="0" max="240" value="130">
+              </div>
+            </div>
+            <fieldset class="sim-colors">
+              <legend data-i18n="sim.colors"></legend>
+              <div class="sim-color-row" id="sim-colors"></div>
+            </fieldset>
+          </div>
+          <p class="forecast-source" id="sim-note" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. ARCTIC WILDLIFE ============ -->
+    <section class="section" id="wildlife" aria-labelledby="wildlife-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="wildlife.eyebrow">09 · Arctic wildlife</p>
+          <h2 id="wildlife-title" data-i18n-html="wildlife.title">Meet the <span class="gradient-text">Wildlife</span></h2>
+          <p class="section-lead" data-i18n="wildlife.lead"></p>
+        </div>
+        <div class="wildlife-grid reveal" id="wildlife-grid" role="group" data-i18n-aria="wildlife.gridAria" aria-label="Arctic wildlife profiles"></div>
+      </div>
+    </section>
+
+    <div class="wildlife-modal" id="wildlife-modal" role="dialog" aria-modal="true" hidden>
+      <div class="wildlife-modal-card">
+        <img id="wildlife-modal-img" alt="" decoding="async">
+        <div class="wildlife-modal-content">
+          <div class="wildlife-modal-head">
+            <div>
+              <h3 id="wildlife-modal-name"></h3>
+              <span class="wildlife-modal-latin" id="wildlife-modal-latin"></span>
+            </div>
+            <button type="button" class="icon-btn icon-btn-close wildlife-modal-close" id="wildlife-modal-close" data-i18n-aria="wildlife.close" aria-label="Close">&times;</button>
+          </div>
+          <p class="wildlife-modal-text" id="wildlife-modal-desc"></p>
+          <div class="wildlife-info-grid">
+            <div class="wildlife-info-item"><h4 data-i18n="wildlife.habitat"></h4><p id="wildlife-modal-habitat"></p></div>
+            <div class="wildlife-info-item"><h4 data-i18n="wildlife.diet"></h4><p id="wildlife-modal-diet"></p></div>
+            <div class="wildlife-info-item"><h4 data-i18n="wildlife.traits"></h4><p id="wildlife-modal-traits"></p></div>
+            <div class="wildlife-info-item"><h4 data-i18n="wildlife.latin"></h4><p id="wildlife-modal-latin-name"></p></div>
+          </div>
+          <p class="wildlife-fact" id="wildlife-modal-fact"></p>
+          <p class="forecast-source" id="wildlife-modal-credit"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 10. ACHIEVEMENTS & REWARDS ============ -->
+    <section class="section section-alt" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="achievements.eyebrow">10 · Your expedition log</p>
+          <h2 id="achievements-title" data-i18n-html="achievements.title">Achievements &amp; <span class="gradient-text">Rewards</span></h2>
+          <p class="section-lead" data-i18n="achievements.lead"></p>
+        </div>
+
+        <div class="reveal">
+          <div class="ach-stats">
+            <div class="ach-stat"><span data-i18n="achievements.statQuiz"></span><strong id="ach-stat-quiz">0 / 12</strong></div>
+            <div class="ach-stat"><span data-i18n="achievements.statLevels"></span><strong id="ach-stat-levels">0 / 6</strong></div>
+            <div class="ach-stat"><span data-i18n="achievements.statPlaces"></span><strong id="ach-stat-places">0 / 7</strong></div>
+            <div class="ach-stat"><span data-i18n="achievements.statAnimals"></span><strong id="ach-stat-animals">0 / 8</strong></div>
+          </div>
+          <div class="ach-overall">
+            <span id="ach-count"></span>
+            <div class="ach-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ach-progress-track" data-i18n-aria="achievements.overall" aria-label="Expedition progress">
+              <div class="ach-progress-fill" id="ach-progress-fill"></div>
+            </div>
+          </div>
+          <div class="ach-grid" id="ach-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ach-toast" id="ach-toast" role="status" aria-live="polite" hidden>
+      <span class="ach-toast-icon" id="ach-toast-icon" aria-hidden="true">★</span>
+      <div><strong id="ach-toast-title"></strong><span id="ach-toast-body"></span></div>
+    </div>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -711,7 +1016,9 @@
       <nav class="footer-nav" data-i18n-aria="ui.footerNavAria" aria-label="Footer navigation">
         <a href="#home" data-i18n="ui.navHome">Home</a><a href="#map" data-i18n="ui.navMap">Aurora Map</a><a href="#science" data-i18n="ui.navScience">Science</a>
         <a href="#gallery" data-i18n="ui.navGallery">Gallery</a><a href="#quiz" data-i18n="ui.navQuiz">Aurora Quiz</a>
-        <a href="#game" data-i18n="ui.navGame">Aurora Catcher</a>
+        <a href="#game" data-i18n="ui.navGame">Aurora Catcher</a><a href="#forecast" data-i18n="ui.navForecast">Live Forecast</a>
+        <a href="#explorer" data-i18n="ui.navExplorer">Arctic Explorer Map</a><a href="#simulator" data-i18n="ui.navSimulator">Aurora Simulator</a>
+        <a href="#wildlife" data-i18n="ui.navWildlife">Arctic Wildlife</a><a href="#achievements" data-i18n="ui.navAchievements">Achievements</a>
       </nav>
       <button type="button" class="back-to-top" id="back-to-top" data-i18n-aria="ui.backToTop" aria-label="Back to top">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
